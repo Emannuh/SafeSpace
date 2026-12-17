@@ -54,6 +54,22 @@ Structured response:
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U["Young person<br/>no account"] --> F["Next.js frontend<br/>Vercel"]
+    F --> A["Django REST API"]
+    A --> S["Deterministic<br/>safety check"]
+    A --> R["VERIFIED evidence<br/>retrieval"]
+    R --> DB[("PostgreSQL")]
+    R -- "only when evidence exists" --> AI["OpenAI<br/>explanation only"]
+```
+
+See **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for the system, Ask pipeline, data provenance and deployment diagrams, and [docs/05-architecture.md](docs/05-architecture.md) for the design reasoning.
+
+---
+
 ## Trust Model
 
 - Every rights record is linked to an authoritative Kenyan legal source.
